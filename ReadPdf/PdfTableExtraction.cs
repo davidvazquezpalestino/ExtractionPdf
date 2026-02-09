@@ -13,19 +13,21 @@ namespace ReadPdf
             List<RegistroVenta> ventas = new List<RegistroVenta>();
 
             // Ruta del script Python externo
-            string scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "table_extractor.py");
+            string scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "table_extractorV2.py");
 
             // Si no existe en el directorio base, buscar en el directorio actual del proyecto
             if (!File.Exists(scriptPath))
             {
-                scriptPath = "table_extractor.py";
+                scriptPath = "table_extractorV2.py";
             }
 
             if (!File.Exists(scriptPath))
             {
-                Console.WriteLine("No se encontró table_extractor.py");
+                Console.WriteLine("No se encontró table_extractorV2.py");
                 return ventas;
             }
+
+            Debug.WriteLine(File.ReadAllText(scriptPath));
 
             // Ejecutar Python con el script externo
             ProcessStartInfo processInfo = new ProcessStartInfo
@@ -39,7 +41,7 @@ namespace ReadPdf
                 StandardOutputEncoding = System.Text.Encoding.UTF8
             };
 
-            using Process? process = Process.Start(processInfo);
+            using Process process = Process.Start(processInfo);
             if (process == null)
             {
                 Console.WriteLine("Error: No se pudo iniciar el proceso de Python");

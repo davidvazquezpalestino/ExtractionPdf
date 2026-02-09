@@ -15,6 +15,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="table_extractorV2.py">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="table_extractor.py">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

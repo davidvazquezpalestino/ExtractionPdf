@@ -25,14 +25,11 @@ internal class Program
                 ventas.ExportToMicrosoftExcel(Path.ChangeExtension(pdfPath, "xlsx"));
 
 
-                Console.WriteLine($"\n========================================");
+                Console.WriteLine("\n========================================");
                 Console.WriteLine($"Total registros extraídos: {ventas.Count}");
-                Console.WriteLine();
+                Console.WriteLine("Fin.");
 
-                foreach (RegistroVenta v in ventas.Take(5))
-                {
-                    Console.WriteLine($"{v.No} | {v.SKU} | {v.Descripcion} | {v.Importe}");
-                }
+
             }
         }
     }
